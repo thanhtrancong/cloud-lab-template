@@ -16,6 +16,8 @@ COPY public ./public
 # Inject commit SHA at build time for /api/status verification
 ARG GIT_SHA=unknown
 ENV GIT_SHA=${GIT_SHA}
+# Remove bundled npm/yarn in runtime stage to eliminate vulnerable tar@6.2.1
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 # Run as non-root user
 USER node
 EXPOSE 3000
