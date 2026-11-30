@@ -11,8 +11,12 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
+# Copy application source and static assets (/lab07-proof.css)
+COPY public ./public
+# Inject commit SHA at build time for /api/status verification
 ARG GIT_SHA=unknown
 ENV GIT_SHA=${GIT_SHA}
+# Run as non-root user
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
